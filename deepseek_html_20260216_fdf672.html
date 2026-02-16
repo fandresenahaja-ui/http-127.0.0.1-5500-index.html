@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accords Guitare Pro - Administration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            color: #764ba2;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #764ba2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #764ba2;
+            border: 2px solid #764ba2;
+        }
+
+        .btn-secondary:hover {
+            background: #764ba2;
+            color: white;
+        }
+
+        .btn-pro {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-pro:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-pro::after {
+            content: '⭐';
+            margin-left: 5px;
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .btn-admin::after {
+            content: '👑';
+            margin-left: 5px;
+        }
+
+        .btn-payment {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-payment:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .btn-payment.paypal {
+            background: #0070ba;
+        }
+
+        .btn-payment.paypal:hover {
+            background: #005ea6;
+        }
+
+        .btn-payment.crypto {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-payment.crypto:hover {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .user-avatar.admin {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+        }
+
+        .user-details {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .user-name.admin {
+            color: #ff4757;
+        }
+
+        .user-badge {
+            font-size: 0.8rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            background: #f0f0f0;
+        }
+
+        .user-badge.pro {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .user-badge.admin {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .search-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+
+        .search-btn {
+            padding: 1rem 2rem;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #667eea;
+        }
+
+        .filters {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 2px solid #764ba2;
+            color: #764ba2;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #764ba2;
+            color: white;
+        }
+
+        .pro-banner {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .pro-banner-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pro-banner-content p {
+            opacity: 0.9;
+        }
+
+        .pro-banner-btn {
+            background: white;
+            color: #f5576c;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .pro-banner-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .admin-banner {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .admin-banner-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-banner-content p {
+            opacity: 0.9;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff4757;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .admin-table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin: 1rem 0;
+        }
+
+        .admin-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .admin-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .admin-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .admin-btn {
+            padding: 0.3rem 0.8rem;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .admin-btn.edit {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .admin-btn.delete {
+            background: #ff4757;
+            color: white;
+        }
+
+        .admin-btn.view {
+            background: #667eea;
+            color: white;
+        }
+
+        .admin-btn.grant {
+            background: #f093fb;
+            color: white;
+        }
+
+        .chords-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chord-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .chord-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .chord-card.pro-card::before {
+            content: '⭐ PRO';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .chord-card.locked {
+            filter: blur(0.5px);
+            opacity: 0.8;
+        }
+
+        .chord-card.locked::after {
+            content: '🔒';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            background: rgba(255,255,255,0.8);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            backdrop-filter: blur(2px);
+        }
+
+        .chord-name {
+            font-size: 1.8rem;
+            color: #764ba2;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .chord-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .fretboard {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 200px;
+            border: 2px solid #333;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .fret-row {
+            display: flex;
+            border-bottom: 1px solid #999;
+        }
+
+        .fret-row:last-child {
+            border-bottom: none;
+        }
+
+        .string {
+            flex: 1;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid #999;
+            background: #f5f5f5;
+            position: relative;
+        }
+
+        .string:last-child {
+            border-right: none;
+        }
+
+        .nut {
+            position: absolute;
+            top: -5px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: #333;
+        }
+
+        .finger {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #764ba2;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .chord-type {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        .chord-audio {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .play-btn {
+            background: #764ba2;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .play-btn:hover:not(:disabled) {
+            background: #667eea;
+        }
+
+        .play-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-content.large {
+            max-width: 800px;
+        }
+
+        .modal-content.xl {
+            max-width: 1000px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .modal-chord-name {
+            font-size: 2rem;
+            color: #764ba2;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-diagram {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chord-notes {
+            text-align: center;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+
+        .chord-notes h3 {
+            color: #764ba2;
+            margin-bottom: 0.5rem;
+        }
+
+        .chord-tips {
+            background: #e8f4fd;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .chord-tips h3 {
+            color: #764ba2;
+            margin-bottom: 0.5rem;
+        }
+
+        .pro-features {
+            background: linear-gradient(135deg, #f093fb20 0%, #f5576c20 100%);
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            border: 2px solid #f5576c;
+        }
+
+        .pro-features h3 {
+            color: #f5576c;
+            margin-bottom: 0.5rem;
+        }
+
+        .pro-features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .pro-features li {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .pro-features li::before {
+            content: '⭐';
+            position: absolute;
+            left: 0;
+            color: #f5576c;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: #764ba2;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+
+        .form-group.checkbox {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .form-group.checkbox input {
+            width: auto;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 1rem;
+            color: #666;
+        }
+
+        .auth-switch a {
+            color: #764ba2;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #f5576c;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        .success-message {
+            color: #4CAF50;
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.pro {
+            border: 2px solid #f5576c;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.pro:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .pricing-card.popular::before {
+            content: 'POPULAIRE';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #f5576c;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .pricing-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.5rem;
+            color: #764ba2;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .pricing-features li {
+            margin: 0.5rem 0;
+            color: #666;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: #4CAF50;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        /* Styles pour les paiements */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .payment-method {
+            background: #f5f5f5;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .payment-method.active {
+            border-color: #4CAF50;
+            background: white;
+        }
+
+        .payment-method img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1rem;
+        }
+
+        .payment-method .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-method h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-method p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .payment-details {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .card-details .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .crypto-address {
+            background: #333;
+            color: #4CAF50;
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 1rem 0;
+            word-break: break-all;
+        }
+
+        .crypto-qr {
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .crypto-qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #f5f5f5 25%, transparent 25%),
+                        linear-gradient(-45deg, #f5f5f5 25%, transparent 25%);
+            background-size: 50px 50px;
+            margin: 0 auto;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .crypto-wallets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .crypto-wallet {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .crypto-wallet:hover {
+            border-color: #4CAF50;
+            transform: translateY(-2px);
+        }
+
+        .crypto-wallet img {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 0.5rem;
+        }
+
+        .crypto-wallet span {
+            display: block;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .paypal-button {
+            background: #0070ba;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .paypal-button:hover {
+            background: #005ea6;
+            transform: translateY(-2px);
+        }
+
+        .paypal-button img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .transaction-status {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+
+        .transaction-status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .transaction-status.pending {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+
+        .transaction-status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .countdown-timer {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #f5576c;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #4CAF50;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            background: rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .nav-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .user-details {
+                text-align: center;
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.pro {
+                transform: none;
+            }
+
+            .pricing-card.pro:hover {
+                transform: translateY(-5px);
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .card-details {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>🎸 Accords Guitare Pro</h1>
+            <p>La référence pour les guitaristes</p>
+        </div>
+        <div class="nav-buttons" id="navButtons">
+            <button class="btn btn-secondary" onclick="showAuthModal('login')">Connexion</button>
+            <button class="btn btn-primary" onclick="showAuthModal('register')">Inscription</button>
+            <button class="btn btn-pro" onclick="showProModal()">Version Pro</button>
+        </div>
+        <div class="user-info" id="userInfo" style="display: none;">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-details">
+                <div class="user-name" id="userName"></div>
+                <div class="user-badge" id="userBadge">Utilisateur</div>
+            </div>
+            <button class="btn btn-secondary" onclick="logout()">Déconnexion</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Bannière Pro (visible pour les non-Pro) -->
+        <div class="pro-banner" id="proBanner">
+            <div class="pro-banner-content">
+                <h3>✨ Passez à la version Pro</h3>
+                <p>Accédez à tous les accords, vidéos tutoriels et bien plus encore !</p>
+            </div>
+            <button class="pro-banner-btn" onclick="showProModal()">Découvrir l'offre Pro</button>
+        </div>
+
+        <!-- Bannière Admin (visible uniquement pour l'admin) -->
+        <div class="admin-banner" id="adminBanner" style="display: none;">
+            <div class="admin-banner-content">
+                <h3>👑 Panneau d'administration</h3>
+                <p>Gérez les utilisateurs, les accords et les transactions</p>
+            </div>
+            <button class="btn-admin" onclick="showAdminPanel()">Accéder à l'administration</button>
+        </div>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="Rechercher un accord (ex: Do, Am, G7...)">
+                <button class="search-btn" id="searchBtn">Rechercher</button>
+            </div>
+            <div class="filters" id="filters">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="majeur">Accords majeurs</button>
+                <button class="filter-btn" data-filter="mineur">Accords mineurs</button>
+                <button class="filter-btn" data-filter="septieme">Accords de 7ème</button>
+                <button class="filter-btn" data-filter="pro">Accords Pro ⭐</button>
+            </div>
+        </div>
+
+        <div class="chords-grid" id="chordsGrid"></div>
+    </div>
+
+    <!-- Modal d'authentification -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeAuthModal">&times;</button>
+            <div id="authModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal Pro avec paiement -->
+    <div class="modal" id="proModal">
+        <div class="modal-content large">
+            <button class="close-btn" id="closeProModal">&times;</button>
+            <div id="proModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal de paiement -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closePaymentModal">&times;</button>
+            <div id="paymentModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal Admin -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content xl">
+            <button class="close-btn" id="closeAdminModal">&times;</button>
+            <div id="adminModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal de détail d'accord -->
+    <div class="modal" id="chordModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeChordModal">&times;</button>
+            <div id="chordModalContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 Accords Guitare Pro - Tous droits réservés</p>
+        <div class="secure-badge">
+            <span>🔒 Paiement 100% sécurisé</span>
+            <span>⚡ Transaction instantanée</span>
+        </div>
+    </footer>
+
+    <script>
+        // Configuration
+        const ADMIN_EMAIL = "fandresenahaja@gmail.com";
+
+        // Base de données des utilisateurs (simulée)
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        
+        // Ajouter l'admin par défaut s'il n'existe pas
+        if (!users.find(u => u.email === ADMIN_EMAIL)) {
+            users.push({
+                id: 1,
+                name: "Admin",
+                email: ADMIN_EMAIL,
+                password: "admin123", // À changer en production
+                isPro: true,
+                isAdmin: true,
+                registeredAt: new Date().toISOString()
+            });
+        }
+
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+        // Base de données des transactions
+        let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+
+        // Base de données des accords
+        let chords = JSON.parse(localStorage.getItem('chords')) || [
+            // Accords gratuits
+            {
+                id: 1,
+                name: "Do",
+                type: "majeur",
+                fullName: "Do Majeur",
+                notes: ["Do", "Mi", "Sol"],
+                diagram: [
+                    { string: 6, fret: -1 },
+                    { string: 5, fret: 3 },
+                    { string: 4, fret: 2 },
+                    { string: 3, fret: 0 },
+                    { string: 2, fret: 1 },
+                    { string: 1, fret: 0 }
+                ],
+                fingers: [0, 3, 2, 0, 1, 0],
+                tips: "Placez votre majeur sur la 5ème corde, 3ème case. L'annulaire sur la 4ème corde, 2ème case. L'index sur la 2ème corde, 1ère case.",
+                isPro: false,
+                video: null,
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 2,
+                name: "Do",
+                type: "mineur",
+                fullName: "Do mineur",
+                notes: ["Do", "Mi♭", "Sol"],
+                diagram: [
+                    { string: 6, fret: -1 },
+                    { string: 5, fret: 3 },
+                    { string: 4, fret: 3 },
+                    { string: 3, fret: 0 },
+                    { string: 2, fret: 1 },
+                    { string: 1, fret: 0 }
+                ],
+                fingers: [0, 3, 3, 0, 1, 0],
+                tips: "Position similaire au Do majeur mais avec le majeur sur la 4ème corde également.",
+                isPro: false,
+                video: null,
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 3,
+                name: "Ré",
+                type: "majeur",
+                fullName: "Ré Majeur",
+                notes: ["Ré", "Fa#", "La"],
+                diagram: [
+                    { string: 6, fret: null },
+                    { string: 5, fret: null },
+                    { string: 4, fret: 0 },
+                    { string: 3, fret: 2 },
+                    { string: 2, fret: 3 },
+                    { string: 1, fret: 2 }
+                ],
+                fingers: [null, null, 0, 1, 3, 2],
+                tips: "Ne jouez pas les 5ème et 6ème cordes. Placez l'index sur la 3ème corde, le majeur sur la 1ère et l'annulaire sur la 2ème.",
+                isPro: false,
+                video: null,
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 4,
+                name: "Ré",
+                type: "mineur",
+                fullName: "Ré mineur",
+                notes: ["Ré", "Fa", "La"],
+                diagram: [
+                    { string: 6, fret: null },
+                    { string: 5, fret: null },
+                    { string: 4, fret: 0 },
+                    { string: 3, fret: 2 },
+                    { string: 2, fret: 3 },
+                    { string: 1, fret: 1 }
+                ],
+                fingers: [null, null, 0, 1, 3, 2],
+                tips: "Similaire au Ré majeur mais avec le majeur sur la 1ère corde, 1ère case.",
+                isPro: false,
+                video: null,
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 5,
+                name: "Mi",
+                type: "majeur",
+                fullName: "Mi Majeur",
+                notes: ["Mi", "Sol#", "Si"],
+                diagram: [
+                    { string: 6, fret: 0 },
+                    { string: 5, fret: 2 },
+                    { string: 4, fret: 2 },
+                    { string: 3, fret: 1 },
+                    { string: 2, fret: 0 },
+                    { string: 1, fret: 0 }
+                ],
+                fingers: [0, 2, 2, 1, 0, 0],
+                tips: "Placez l'index sur la 3ème corde, le majeur sur la 5ème et l'annulaire sur la 4ème.",
+                isPro: false,
+                video: null,
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 6,
+                name: "Mi",
+                type: "mineur",
+                fullName: "Mi mineur",
+                notes: ["Mi", "Sol", "Si"],
+                diagram: [
+                    { string: 6, fret: 0 },
+                    { string: 5, fret: 2 },
+                    { string: 4, fret: 2 },
+                    { string: 3, fret: 0 },
+                    { string: 2, fret: 0 },
+                    { string: 1, fret: 0 }
+                ],
+                fingers: [0, 2, 2, 0, 0, 0],
+                tips: "Un des accords les plus faciles ! Placez le majeur et l'annulaire sur les 5ème et 4ème cordes.",
+                isPro: false,
+                video: null,
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 7,
+                name: "La",
+                type: "majeur",
+                fullName: "La Majeur",
+                notes: ["La", "Do#", "Mi"],
+                diagram: [
+                    { string: 6, fret: null },
+                    { string: 5, fret: 0 },
+                    { string: 4, fret: 2 },
+                    { string: 3, fret: 2 },
+                    { string: 2, fret: 2 },
+                    { string: 1, fret: 0 }
+                ],
+                fingers: [null, 0, 2, 2, 2, 0],
+                tips: "Placez vos doigts en rang sur la 4ème, 3ème et 2ème cordes, 2ème case.",
+                isPro: false,
+                video: null,
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 8,
+                name: "La",
+                type: "mineur",
+                fullName: "La mineur",
+                notes: ["La", "Do", "Mi"],
+                diagram: [
+                    { string: 6, fret: null },
+                    { string: 5, fret: 0 },
+                    { string: 4, fret: 2 },
+                    { string: 3, fret: 2 },
+                    { string: 2, fret: 1 },
+                    { string: 1, fret: 0 }
+                ],
+                fingers: [null, 0, 2, 2, 1, 0],
+                tips: "Comme le La majeur mais avec l'index sur la 2ème corde, 1ère case.",
+                isPro: false,
+                video: null,
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 9,
+                name: "Sol",
+                type: "majeur",
+                fullName: "Sol Majeur",
+                notes: ["Sol", "Si", "Ré"],
+                diagram: [
+                    { string: 6, fret: 3 },
+                    { string: 5, fret: 2 },
+                    { string: 4, fret: 0 },
+                    { string: 3, fret: 0 },
+                    { string: 2, fret: 0 },
+                    { string: 1, fret: 3 }
+                ],
+                fingers: [3, 2, 0, 0, 0, 3],
+                tips: "Placez le majeur sur la 5ème corde et l'annulaire sur la 6ème et 1ère cordes.",
+                isPro: false,
+                video: null,
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 10,
+                name: "Sol",
+                type: "septieme",
+                fullName: "Sol 7",
+                notes: ["Sol", "Si", "Ré", "Fa"],
+                diagram: [
+                    { string: 6, fret: 3 },
+                    { string: 5, fret: 2 },
+                    { string: 4, fret: 0 },
+                    { string: 3, fret: 0 },
+                    { string: 2, fret: 0 },
+                    { string: 1, fret: 1 }
+                ],
+                fingers: [3, 2, 0, 0, 0, 1],
+                tips: "Comme le Sol majeur mais avec l'index sur la 1ère corde.",
+                isPro: false,
+                video: null,
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            // Accords Pro
+            {
+                id: 11,
+                name: "Do",
+                type: "pro",
+                fullName: "Do Majeur 7",
+                notes: ["Do", "Mi", "Sol", "Si"],
+                diagram: [
+                    { string: 6, fret: -1 },
+                    { string: 5, fret: 3 },
+                    { string: 4, fret: 2 },
+                    { string: 3, fret: 0 },
+                    { string: 2, fret: 0 },
+                    { string: 1, fret: 0 }
+                ],
+                fingers: [0, 3, 2, 0, 0, 0],
+                tips: "Version enrichie du Do majeur avec une septième majeure. Son plus jazzy !",
+                isPro: true,
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                alternativeVoicings: ["Do Maj7 (autre position)", "Do Maj7 (barré)"],
+                exercises: ["Pratiquez l'aller-retour Do - Do Maj7", "Enchaînement avec Fa Maj7"],
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 12,
+                name: "La",
+                type: "pro",
+                fullName: "La mineur 7",
+                notes: ["La", "Do", "Mi", "Sol"],
+                diagram: [
+                    { string: 6, fret: null },
+                    { string: 5, fret: 0 },
+                    { string: 4, fret: 2 },
+                    { string: 3, fret: 2 },
+                    { string: 2, fret: 1 },
+                    { string: 1, fret: 0 }
+                ],
+                fingers: [null, 0, 2, 2, 1, 0],
+                tips: "Accord très utilisé en jazz et bossa nova. Ajoute une couleur particulière.",
+                isPro: true,
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                alternativeVoicings: ["Am7 (barré 5ème case)", "Am7 (position aiguë)"],
+                exercises: ["Arpèges de Am7", "Enchaînement Am7 - Dm7 - G7"],
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 13,
+                name: "Ré",
+                type: "pro",
+                fullName: "Ré mineur 7",
+                notes: ["Ré", "Fa", "La", "Do"],
+                diagram: [
+                    { string: 6, fret: null },
+                    { string: 5, fret: null },
+                    { string: 4, fret: 0 },
+                    { string: 3, fret: 2 },
+                    { string: 2, fret: 1 },
+                    { string: 1, fret: 1 }
+                ],
+                fingers: [null, null, 0, 3, 1, 1],
+                tips: "Position compacte de Dm7. Parfait pour l'accompagnement.",
+                isPro: true,
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                alternativeVoicings: ["Dm7 (barré 5ème case)", "Dm7 (avec basse sur La)"],
+                exercises: ["Walkings basse Dm7", "Enchaînement II-V-I en Ré"],
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 14,
+                name: "Sol",
+                type: "pro",
+                fullName: "Sol 7 (barré)",
+                notes: ["Sol", "Si", "Ré", "Fa"],
+                diagram: [
+                    { string: 6, fret: 3 },
+                    { string: 5, fret: 3 },
+                    { string: 4, fret: 4 },
+                    { string: 3, fret: 3 },
+                    { string: 2, fret: 3 },
+                    { string: 1, fret: 3 }
+                ],
+                fingers: [1, 1, 2, 1, 1, 1],
+                tips: "Version barré de G7. Technique avancée mais très utile.",
+                isPro: true,
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                alternativeVoicings: ["G7 (sans barré)", "G7 (position aiguë)"],
+                exercises: ["Exercice de barré", "Enchaînement G7 - C - Am"],
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 15,
+                name: "Si",
+                type: "pro",
+                fullName: "Si mineur 7 ♭5 (demi-diminué)",
+                notes: ["Si", "Ré", "Fa", "La"],
+                diagram: [
+                    { string: 6, fret: null },
+                    { string: 5, fret: 2 },
+                    { string: 4, fret: 2 },
+                    { string: 3, fret: 1 },
+                    { string: 2, fret: 3 },
+                    { string: 1, fret: 2 }
+                ],
+                fingers: [null, 1, 1, 2, 4, 3],
+                tips: "Accord complexe très utilisé en jazz. Son caractéristique et mystérieux.",
+                isPro: true,
+                video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                alternativeVoicings: ["Bm7b5 (position 7ème case)", "Bm7b5 (avec basse)"],
+                exercises: ["Utilisation dans le II-V-I mineur", "Improvisation sur Bm7b5"],
+                createdBy: "system",
+                createdAt: new Date().toISOString()
+            }
+        ];
+
+        // Adresses crypto (simulées)
+        const cryptoAddresses = {
+            bitcoin: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh',
+            ethereum: '0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
+            binance: 'bnb1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh',
+            solana: '7xKXy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh'
+        };
+
+        const chordsGrid = document.getElementById('chordsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const filters = document.querySelectorAll('.filter-btn');
+        const chordModal = document.getElementById('chordModal');
+        const chordModalContent = document.getElementById('chordModalContent');
+        const closeChordModal = document.getElementById('closeChordModal');
+        const authModal = document.getElementById('authModal');
+        const proModal = document.getElementById('proModal');
+        const paymentModal = document.getElementById('paymentModal');
+        const adminModal = document.getElementById('adminModal');
+        const proBanner = document.getElementById('proBanner');
+        const adminBanner = document.getElementById('adminBanner');
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let selectedPlan = 'monthly';
+        let selectedPaymentMethod = null;
+
+        // Mise à jour de l'interface utilisateur
+        function updateUI() {
+            const navButtons = document.getElementById('navButtons');
+            const userInfo = document.getElementById('userInfo');
+            
+            if (currentUser) {
+                navButtons.style.display = 'none';
+                userInfo.style.display = 'flex';
+                document.getElementById('userName').textContent = currentUser.name;
+                document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+                
+                // Vérifier si l'utilisateur est admin
+                if (currentUser.isAdmin) {
+                    document.getElementById('userAvatar').classList.add('admin');
+                    document.getElementById('userName').classList.add('admin');
+                    document.getElementById('userBadge').textContent = 'Admin 👑';
+                    document.getElementById('userBadge').className = 'user-badge admin';
+                    adminBanner.style.display = 'flex';
+                } else {
+                    document.getElementById('userAvatar').classList.remove('admin');
+                    document.getElementById('userName').classList.remove('admin');
+                    document.getElementById('userBadge').textContent = currentUser.isPro ? 'Membre Pro ⭐' : 'Membre Gratuit';
+                    document.getElementById('userBadge').className = currentUser.isPro ? 'user-badge pro' : 'user-badge';
+                    adminBanner.style.display = 'none';
+                }
+                
+                if (currentUser.isPro) {
+                    proBanner.style.display = 'none';
+                } else {
+                    proBanner.style.display = 'flex';
+                }
+            } else {
+                navButtons.style.display = 'flex';
+                userInfo.style.display = 'none';
+                proBanner.style.display = 'flex';
+                adminBanner.style.display = 'none';
+            }
+            
+            displayChords();
+        }
+
+        // Fonction pour créer un diagramme d'accord
+        function createDiagram(chord) {
+            const diagram = document.createElement('div');
+            diagram.className = 'fretboard';
+            
+            const nut = document.createElement('div');
+            nut.className = 'nut';
+            diagram.appendChild(nut);
+
+            for (let fret = 0; fret < 4; fret++) {
+                const row = document.createElement('div');
+                row.className = 'fret-row';
+                
+                for (let string = 0; string < 6; string++) {
+                    const stringDiv = document.createElement('div');
+                    stringDiv.className = 'string';
+                    
+                    const chordString = chord.diagram[string];
+                    if (chordString && chordString.fret === fret) {
+                        const finger = document.createElement('div');
+                        finger.className = 'finger';
+                        finger.textContent = chord.fingers[string] || '';
+                        stringDiv.appendChild(finger);
+                    } else if (chordString && chordString.fret === -1 && fret === 0) {
+                        const finger = document.createElement('div');
+                        finger.className = 'finger';
+                        finger.style.background = '#4CAF50';
+                        finger.textContent = '0';
+                        stringDiv.appendChild(finger);
+                    }
+                    
+                    row.appendChild(stringDiv);
+                }
+                
+                diagram.appendChild(row);
+            }
+            
+            return diagram;
+        }
+
+        // Fonction pour vérifier si un accord est accessible
+        function isChordAccessible(chord) {
+            if (!chord.isPro) return true;
+            return currentUser && (currentUser.isPro || currentUser.isAdmin);
+        }
+
+        // Fonction pour afficher les accords
+        function displayChords() {
+            const filteredChords = chords.filter(chord => {
+                let matchesFilter = false;
+                
+                if (currentFilter === 'all') {
+                    matchesFilter = true;
+                } else if (currentFilter === 'pro') {
+                    matchesFilter = chord.isPro;
+                } else {
+                    matchesFilter = chord.type === currentFilter && !chord.isPro;
+                }
+                
+                const matchesSearch = chord.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                                     chord.fullName.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchesFilter && matchesSearch;
+            });
+
+            chordsGrid.innerHTML = '';
+            
+            if (filteredChords.length === 0) {
+                chordsGrid.innerHTML = '<p style="text-align: center; color: white; grid-column: 1/-1;">Aucun accord trouvé</p>';
+                return;
+            }
+
+            filteredChords.forEach(chord => {
+                const accessible = isChordAccessible(chord);
+                const card = document.createElement('div');
+                card.className = `chord-card ${chord.isPro ? 'pro-card' : ''} ${!accessible ? 'locked' : ''}`;
+                
+                if (accessible) {
+                    card.onclick = () => showChordDetails(chord);
+                } else {
+                    card.onclick = () => {
+                        showProModal();
+                        showNotification('Cet accord est réservé aux membres Pro !', 'info');
+                    };
+                }
+                
+                // Ajouter des options admin si l'utilisateur est admin
+                const adminOptions = currentUser?.isAdmin ? `
+                    <div style="position: absolute; bottom: 5px; right: 5px; display: flex; gap: 5px;">
+                        <button class="admin-btn edit" onclick="event.stopPropagation(); editChord(${chord.id})">✏️</button>
+                        <button class="admin-btn delete" onclick="event.stopPropagation(); deleteChord(${chord.id})">🗑️</button>
+                    </div>
+                ` : '';
+                
+                card.innerHTML = `
+                    <div class="chord-name">${chord.fullName}</div>
+                    <div class="chord-diagram">
+                        ${createDiagram(chord).outerHTML}
+                    </div>
+                    <div class="chord-type">${chord.isPro ? 'Pro ⭐' : chord.type}</div>
+                    <div class="chord-audio">
+                        <button class="play-btn" ${!accessible ? 'disabled' : ''} onclick="event.stopPropagation(); playChord('${chord.fullName}')">
+                            <i>▶</i> Jouer l'accord
+                        </button>
+                    </div>
+                    ${adminOptions}
+                `;
+                
+                chordsGrid.appendChild(card);
+            });
+        }
+
+        // Fonctions admin pour les accords
+        function editChord(chordId) {
+            const chord = chords.find(c => c.id === chordId);
+            if (!chord) return;
+            
+            const modalContent = document.getElementById('adminModalContent');
+            modalContent.innerHTML = `
+                <h2 style="color: #764ba2; margin-bottom: 1.5rem;">Modifier l'accord</h2>
+                <form class="auth-form" onsubmit="saveChordEdit(event, ${chordId})">
+                    <div class="form-group">
+                        <label>Nom de l'accord</label>
+                        <input type="text" id="editChordName" value="${chord.name}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nom complet</label>
+                        <input type="text" id="editChordFullName" value="${chord.fullName}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="editChordType">
+                            <option value="majeur" ${chord.type === 'majeur' ? 'selected' : ''}>Majeur</option>
+                            <option value="mineur" ${chord.type === 'mineur' ? 'selected' : ''}>Mineur</option>
+                            <option value="septieme" ${chord.type === 'septieme' ? 'selected' : ''}>7ème</option>
+                            <option value="pro" ${chord.type === 'pro' ? 'selected' : ''}>Pro</option>
+                        </select>
+                    </div>
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="editChordIsPro" ${chord.isPro ? 'checked' : ''}>
+                        <label>Accord Pro</label>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes (séparées par des virgules)</label>
+                        <input type="text" id="editChordNotes" value="${chord.notes.join(', ')}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Conseils</label>
+                        <textarea id="editChordTips" rows="3" required>${chord.tips}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sauvegarder</button>
+                </form>
+            `;
+            
+            adminModal.classList.add('active');
+        }
+
+        function saveChordEdit(event, chordId) {
+            event.preventDefault();
+            
+            const chordIndex = chords.findIndex(c => c.id === chordId);
+            if (chordIndex === -1) return;
+            
+            chords[chordIndex] = {
+                ...chords[chordIndex],
+                name: document.getElementById('editChordName').value,
+                fullName: document.getElementById('editChordFullName').value,
+                type: document.getElementById('editChordType').value,
+                isPro: document.getElementById('editChordIsPro').checked,
+                notes: document.getElementById('editChordNotes').value.split(',').map(n => n.trim()),
+                tips: document.getElementById('editChordTips').value
+            };
+            
+            localStorage.setItem('chords', JSON.stringify(chords));
+            adminModal.classList.remove('active');
+            displayChords();
+            showNotification('Accord modifié avec succès !', 'success');
+        }
+
+        function deleteChord(chordId) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet accord ?')) {
+                chords = chords.filter(c => c.id !== chordId);
+                localStorage.setItem('chords', JSON.stringify(chords));
+                displayChords();
+                showNotification('Accord supprimé !', 'success');
+            }
+        }
+
+        function addNewChord() {
+            const modalContent = document.getElementById('adminModalContent');
+            modalContent.innerHTML = `
+                <h2 style="color: #764ba2; margin-bottom: 1.5rem;">Ajouter un nouvel accord</h2>
+                <form class="auth-form" onsubmit="saveNewChord(event)">
+                    <div class="form-group">
+                        <label>Nom de l'accord</label>
+                        <input type="text" id="newChordName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nom complet</label>
+                        <input type="text" id="newChordFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="newChordType">
+                            <option value="majeur">Majeur</option>
+                            <option value="mineur">Mineur</option>
+                            <option value="septieme">7ème</option>
+                            <option value="pro">Pro</option>
+                        </select>
+                    </div>
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="newChordIsPro">
+                        <label>Accord Pro</label>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes (séparées par des virgules)</label>
+                        <input type="text" id="newChordNotes" placeholder="Do, Mi, Sol" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Conseils</label>
+                        <textarea id="newChordTips" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Créer l'accord</button>
+                </form>
+            `;
+            
+            adminModal.classList.add('active');
+        }
+
+        function saveNewChord(event) {
+            event.preventDefault();
+            
+            const newChord = {
+                id: Math.max(...chords.map(c => c.id)) + 1,
+                name: document.getElementById('newChordName').value,
+                fullName: document.getElementById('newChordFullName').value,
+                type: document.getElementById('newChordType').value,
+                isPro: document.getElementById('newChordIsPro').checked,
+                notes: document.getElementById('newChordNotes').value.split(',').map(n => n.trim()),
+                tips: document.getElementById('newChordTips').value,
+                diagram: [
+                    { string: 6, fret: 0 },
+                    { string: 5, fret: 0 },
+                    { string: 4, fret: 0 },
+                    { string: 3, fret: 0 },
+                    { string: 2, fret: 0 },
+                    { string: 1, fret: 0 }
+                ],
+                fingers: [0, 0, 0, 0, 0, 0],
+                createdBy: currentUser.email,
+                createdAt: new Date().toISOString()
+            };
+            
+            chords.push(newChord);
+            localStorage.setItem('chords', JSON.stringify(chords));
+            adminModal.classList.remove('active');
+            displayChords();
+            showNotification('Nouvel accord créé avec succès !', 'success');
+        }
+
+        // Fonction pour afficher le panneau d'administration
+        function showAdminPanel() {
+            if (!currentUser?.isAdmin) {
+                showNotification('Accès non autorisé', 'error');
+                return;
+            }
+
+            const totalUsers = users.length;
+            const proUsers = users.filter(u => u.isPro).length;
+            const totalTransactions = transactions.length;
+            const totalRevenue = transactions.reduce((sum, t) => sum + parseFloat(t.amount), 0);
+            const totalChords = chords.length;
+            const proChords = chords.filter(c => c.isPro).length;
+
+            const modalContent = document.getElementById('adminModalContent');
+            modalContent.innerHTML = `
+                <h2 style="color: #764ba2; margin-bottom: 1.5rem;">👑 Panneau d'Administration</h2>
+                
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <div class="stat-value">${totalUsers}</div>
+                        <div class="stat-label">Utilisateurs</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${proUsers}</div>
+                        <div class="stat-label">Membres Pro</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${totalTransactions}</div>
+                        <div class="stat-label">Transactions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${totalRevenue.toFixed(2)}€</div>
+                        <div class="stat-label">Revenus</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${totalChords}</div>
+                        <div class="stat-label">Accords</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${proChords}</div>
+                        <div class="stat-label">Accords Pro</div>
+                    </div>
+                </div>
+
+                <div style="margin: 2rem 0;">
+                    <h3 style="color: #764ba2; margin-bottom: 1rem;">Gestion des accords</h3>
+                    <button class="btn btn-primary" onclick="addNewChord()" style="margin-bottom: 1rem;">
+                        ➕ Ajouter un accord
+                    </button>
+                    <div class="admin-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nom</th>
+                                    <th>Type</th>
+                                    <th>Pro</th>
+                                    <th>Créé par</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${chords.map(chord => `
+                                    <tr>
+                                        <td>${chord.id}</td>
+                                        <td>${chord.fullName}</td>
+                                        <td>${chord.type}</td>
+                                        <td>${chord.isPro ? '⭐' : '-'}</td>
+                                        <td>${chord.createdBy || 'system'}</td>
+                                        <td class="admin-actions">
+                                            <button class="admin-btn edit" onclick="editChord(${chord.id})">✏️</button>
+                                            <button class="admin-btn delete" onclick="deleteChord(${chord.id})">🗑️</button>
+                                            <button class="admin-btn view" onclick="showChordDetailsFromAdmin(${chord.id})">👁️</button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="margin: 2rem 0;">
+                    <h3 style="color: #764ba2; margin-bottom: 1rem;">Gestion des utilisateurs</h3>
+                    <div class="admin-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nom</th>
+                                    <th>Email</th>
+                                    <th>Statut</th>
+                                    <th>Admin</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${users.map(user => `
+                                    <tr>
+                                        <td>${user.id}</td>
+                                        <td>${user.name}</td>
+                                        <td>${user.email}</td>
+                                        <td>${user.isPro ? 'Pro ⭐' : 'Gratuit'}</td>
+                                        <td>${user.isAdmin ? '👑' : '-'}</td>
+                                        <td>${new Date(user.registeredAt).toLocaleDateString()}</td>
+                                        <td class="admin-actions">
+                                            <button class="admin-btn grant" onclick="toggleUserPro(${user.id})">
+                                                ${user.isPro ? 'Retirer Pro' : 'Donner Pro'}
+                                            </button>
+                                            ${!user.isAdmin ? `
+                                                <button class="admin-btn delete" onclick="deleteUser(${user.id})">🗑️</button>
+                                            ` : ''}
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="margin: 2rem 0;">
+                    <h3 style="color: #764ba2; margin-bottom: 1rem;">Transactions</h3>
+                    <div class="admin-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Utilisateur</th>
+                                    <th>Montant</th>
+                                    <th>Méthode</th>
+                                    <th>Plan</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${transactions.map(t => {
+                                    const user = users.find(u => u.id === t.userId);
+                                    return `
+                                        <tr>
+                                            <td>${t.id}</td>
+                                            <td>${user ? user.name : 'Inconnu'}</td>
+                                            <td>${t.amount}€</td>
+                                            <td>${t.method}</td>
+                                            <td>${t.plan}</td>
+                                            <td>${new Date(t.date).toLocaleDateString()}</td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            
+            adminModal.classList.add('active');
+        }
+
+        // Fonctions admin pour les utilisateurs
+        function toggleUserPro(userId) {
+            const userIndex = users.findIndex(u => u.id === userId);
+            if (userIndex === -1) return;
+            
+            users[userIndex].isPro = !users[userIndex].isPro;
+            
+            // Si c'est l'utilisateur courant, mettre à jour aussi
+            if (currentUser && currentUser.id === userId) {
+                currentUser.isPro = users[userIndex].isPro;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            }
+            
+            localStorage.setItem('users', JSON.stringify(users));
+            showNotification(`Statut Pro ${users[userIndex].isPro ? 'activé' : 'désactivé'} !`, 'success');
+            showAdminPanel(); // Rafraîchir le panneau admin
+        }
+
+        function deleteUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user.isAdmin) {
+                showNotification('Impossible de supprimer un administrateur', 'error');
+                return;
+            }
+            
+            if (confirm(`Êtes-vous sûr de vouloir supprimer l'utilisateur ${user.name} ?`)) {
+                users = users.filter(u => u.id !== userId);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Si c'est l'utilisateur courant, le déconnecter
+                if (currentUser && currentUser.id === userId) {
+                    logout();
+                }
+                
+                showNotification('Utilisateur supprimé !', 'success');
+                showAdminPanel(); // Rafraîchir le panneau admin
+            }
+        }
+
+        function showChordDetailsFromAdmin(chordId) {
+            const chord = chords.find(c => c.id === chordId);
+            if (chord) {
+                adminModal.classList.remove('active');
+                showChordDetails(chord);
+            }
+        }
+
+        // Fonction pour afficher les détails d'un accord
+        function showChordDetails(chord) {
+            const accessible = isChordAccessible(chord);
+            
+            if (!accessible) {
+                showProModal();
+                return;
+            }
+            
+            let proFeatures = '';
+            if (chord.isPro && currentUser && (currentUser.isPro || currentUser.isAdmin)) {
+                proFeatures = `
+                    <div class="pro-features">
+                        <h3>✨ Fonctionnalités Pro</h3>
+                        <ul>
+                            <li>Vidéo tutoriel exclusive</li>
+                            <li>Positions alternatives : ${chord.alternativeVoicings ? chord.alternativeVoicings.join(', ') : 'Non disponibles'}</li>
+                            <li>Exercices : ${chord.exercises ? chord.exercises.join(', ') : 'Non disponibles'}</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            chordModalContent.innerHTML = `
+                <h2 class="modal-chord-name">${chord.fullName}</h2>
+                <div class="modal-diagram">
+                    ${createDiagram(chord).outerHTML}
+                </div>
+                <div class="chord-notes">
+                    <h3>Notes de l'accord</h3>
+                    <p>${chord.notes.join(' - ')}</p>
+                </div>
+                <div class="chord-tips">
+                    <h3>Conseil</h3>
+                    <p>${chord.tips}</p>
+                </div>
+                ${proFeatures}
+                <div class="chord-audio">
+                    <button class="play-btn" onclick="playChord('${chord.fullName}')">
+                        <i>▶</i> Jouer l'accord
+                    </button>
+                </div>
+            `;
+            chordModal.classList.add('active');
+        }
+
+        // Fonction pour jouer un accord
+        function playChord(chordName) {
+            const btn = event.target.closest('.play-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i>🎸</i> Accord joué !';
+            btn.style.background = '#4CAF50';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = '#764ba2';
+            }, 1000);
+        }
+
+        // Fonction d'authentification
+        function showAuthModal(type) {
+            const modalContent = document.getElementById('authModalContent');
+            
+            if (type === 'login') {
+                modalContent.innerHTML = `
+                    <h2 style="color: #764ba2; margin-bottom: 1.5rem;">Connexion</h2>
+                    <form class="auth-form" onsubmit="login(event)">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Mot de passe</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Se connecter</button>
+                    </form>
+                    <div class="auth-switch">
+                        Pas encore de compte ? <a onclick="showAuthModal('register')">S'inscrire</a>
+                    </div>
+                `;
+            } else {
+                modalContent.innerHTML = `
+                    <h2 style="color: #764ba2; margin-bottom: 1.5rem;">Inscription</h2>
+                    <form class="auth-form" onsubmit="register(event)">
+                        <div class="form-group">
+                            <label for="registerName">Nom</label>
+                            <input type="text" id="registerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Mot de passe</label>
+                            <input type="password" id="registerPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirmer le mot de passe</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="acceptTerms" required>
+                            <label for="acceptTerms">J'accepte les conditions d'utilisation</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">S'inscrire</button>
+                    </form>
+                    <div class="auth-switch">
+                        Déjà un compte ? <a onclick="showAuthModal('login')">Se connecter</a>
+                    </div>
+                `;
+            }
+            
+            authModal.classList.add('active');
+        }
+
+        // Fonction de login
+        function login(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                authModal.classList.remove('active');
+                updateUI();
+                showNotification(`Connexion réussie ! ${user.isAdmin ? 'Bienvenue Admin 👑' : ''}`, 'success');
+            } else {
+                showNotification('Email ou mot de passe incorrect', 'error');
+            }
+        }
+
+        // Fonction d'inscription
+        function register(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showNotification('Les mots de passe ne correspondent pas', 'error');
+                return;
+            }
+            
+            if (users.find(u => u.email === email)) {
+                showNotification('Cet email est déjà utilisé', 'error');
+                return;
+            }
+            
+            // Vérifier si c'est l'email admin
+            const isAdmin = email === ADMIN_EMAIL;
+            
+            const newUser = {
+                id: users.length + 1,
+                name,
+                email,
+                password,
+                isPro: isAdmin, // L'admin est automatiquement Pro
+                isAdmin: isAdmin,
+                registeredAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            
+            authModal.classList.remove('active');
+            updateUI();
+            
+            if (isAdmin) {
+                showNotification('Compte admin créé ! Bienvenue ! 👑', 'success');
+            } else {
+                showNotification('Inscription réussie ! Bienvenue !', 'success');
+            }
+        }
+
+        // Fonction de déconnexion
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateUI();
+            showNotification('Déconnexion réussie', 'info');
+        }
+
+        // Fonction pour afficher le modal Pro
+        function showProModal() {
+            const modalContent = document.getElementById('proModalContent');
+            
+            modalContent.innerHTML = `
+                <h2 style="color: #764ba2; margin-bottom: 1.5rem;">Version Pro</h2>
+                <div class="pricing-cards">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>Gratuit</h3>
+                            <div class="price">0€ <span>/ mois</span></div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>Accès aux accords de base</li>
+                            <li>20 accords disponibles</li>
+                            <li>Diagrammes simples</li>
+                            <li>Recherche basique</li>
+                        </ul>
+                        <button class="btn btn-secondary" style="width: 100%;" onclick="closeModals()">Plan actuel</button>
+                    </div>
+                    
+                    <div class="pricing-card pro popular" onclick="selectPlan('monthly')">
+                        <div class="pricing-header">
+                            <h3>Pro Mensuel</h3>
+                            <div class="price">9.99€ <span>/ mois</span></div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>Tous les accords (50+)</li>
+                            <li>Accords avancés (7ème, 9ème, diminués)</li>
+                            <li>Vidéos tutoriels exclusives</li>
+                            <li>Positions alternatives</li>
+                            <li>Exercices personnalisés</li>
+                            <li>Export PDF des diagrammes</li>
+                            <li>Support prioritaire</li>
+                        </ul>
+                        ${currentUser ? 
+                            (currentUser.isPro ? 
+                                '<button class="btn btn-secondary" style="width: 100%;" disabled>Déjà Pro</button>' :
+                                '<button class="btn btn-pro" style="width: 100%;" onclick="showPaymentModal(\'monthly\')">Choisir Mensuel</button>'
+                            ) :
+                            '<button class="btn btn-primary" style="width: 100%;" onclick="showAuthModal(\'register\')">S\'inscrire d\'abord</button>'
+                        }
+                    </div>
+                    
+                    <div class="pricing-card" onclick="selectPlan('yearly')">
+                        <div class="pricing-header">
+                            <h3>Pro Annuel</h3>
+                            <div class="price">99.99€ <span>/ an</span></div>
+                            <div style="color: #4CAF50; font-weight: bold;">Économisez 20%</div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>Tous les avantages Pro</li>
+                            <li>2 mois offerts</li>
+                            <li>Mises à jour prioritaires</li>
+                            <li>Contenu exclusif</li>
+                            <li>Webinaires mensuels</li>
+                            <li>Accès anticipé aux nouvelles fonctionnalités</li>
+                        </ul>
+                        ${currentUser ?
+                            '<button class="btn btn-pro" style="width: 100%;" onclick="showPaymentModal(\'yearly\')">Choisir Annuel</button>' :
+                            '<button class="btn btn-primary" style="width: 100%;" onclick="showAuthModal(\'register\')">S\'inscrire d\'abord</button>'
+                        }
+                    </div>
+                </div>
+            `;
+            
+            proModal.classList.add('active');
+        }
+
+        // Fonction pour sélectionner un plan
+        function selectPlan(plan) {
+            selectedPlan = plan;
+        }
+
+        // Fonction pour afficher le modal de paiement
+        function showPaymentModal(plan) {
+            if (!currentUser) {
+                showAuthModal('register');
+                return;
+            }
+            
+            selectedPlan = plan;
+            const price = plan === 'yearly' ? '99.99' : '9.99';
+            const period = plan === 'yearly' ? 'an' : 'mois';
+            
+            const modalContent = document.getElementById('paymentModalContent');
+            modalContent.innerHTML = `
+                <h2 style="color: #764ba2; margin-bottom: 1.5rem;">Paiement Sécurisé</h2>
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <h3>Plan ${plan === 'yearly' ? 'Annuel' : 'Mensuel'} Pro</h3>
+                    <div style="font-size: 2rem; color: #4CAF50; font-weight: bold;">${price}€</div>
+                    <div style="color: #666;">par ${period}</div>
+                </div>
+                
+                <div class="payment-methods">
+                    <div class="payment-method" onclick="selectPaymentMethod('card')">
+                        <div class="icon">💳</div>
+                        <h4>Carte Bancaire</h4>
+                        <p>Visa, Mastercard, American Express</p>
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('paypal')">
+                        <div class="icon">🅿️</div>
+                        <h4>PayPal</h4>
+                        <p>Paiement sécurisé PayPal</p>
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('crypto')">
+                        <div class="icon">₿</div>
+                        <h4>Cryptomonnaies</h4>
+                        <p>Bitcoin, Ethereum, BNB, Solana</p>
+                    </div>
+                </div>
+                
+                <div id="paymentDetails"></div>
+                
+                <div class="secure-badge">
+                    <span>🔒 Paiement 100% sécurisé</span>
+                    <span>⚡ Transaction instantanée</span>
+                    <span>🔄 Garantie satisfait ou remboursé</span>
+                </div>
+            `;
+            
+            paymentModal.classList.add('active');
+            proModal.classList.remove('active');
+        }
+
+        // Fonction pour sélectionner la méthode de paiement
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            const paymentDetails = document.getElementById('paymentDetails');
+            
+            const price = selectedPlan === 'yearly' ? '99.99' : '9.99';
+            const currency = 'EUR';
+            
+            if (method === 'card') {
+                paymentDetails.innerHTML = `
+                    <div class="payment-details">
+                        <h3 style="margin-bottom: 1rem;">Paiement par carte bancaire</h3>
+                        <form onsubmit="processCardPayment(event)">
+                            <div class="card-details">
+                                <div class="form-group full-width">
+                                    <label>Numéro de carte</label>
+                                    <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCardNumber(this)" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date d'expiration</label>
+                                    <input type="text" placeholder="MM/AA" maxlength="5" oninput="formatExpiry(this)" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="text" placeholder="123" maxlength="3" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Nom sur la carte</label>
+                                    <input type="text" placeholder="JEAN DUPONT" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-payment" style="width: 100%; margin-top: 1rem;">
+                                💳 Payer ${price}€
+                            </button>
+                        </form>
+                    </div>
+                `;
+            } else if (method === 'paypal') {
+                paymentDetails.innerHTML = `
+                    <div class="payment-details">
+                        <h3 style="margin-bottom: 1rem;">Paiement via PayPal</h3>
+                        <p style="text-align: center; margin-bottom: 1rem;">Vous allez être redirigé vers PayPal pour finaliser votre paiement.</p>
+                        <button class="paypal-button" onclick="processPayPalPayment()">
+                            <span>Payer avec PayPal</span>
+                            <span style="font-size: 1.5rem;">🅿️</span>
+                        </button>
+                    </div>
+                `;
+            } else if (method === 'crypto') {
+                paymentDetails.innerHTML = `
+                    <div class="payment-details">
+                        <h3 style="margin-bottom: 1rem;">Paiement en cryptomonnaies</h3>
+                        <p style="text-align: center; margin-bottom: 1rem;">Sélectionnez votre wallet et envoyez le montant exact</p>
+                        
+                        <div class="crypto-wallets">
+                            <div class="crypto-wallet" onclick="selectCryptoWallet('bitcoin')">
+                                <div style="font-size: 2rem;">₿</div>
+                                <span>Bitcoin</span>
+                            </div>
+                            <div class="crypto-wallet" onclick="selectCryptoWallet('ethereum')">
+                                <div style="font-size: 2rem;">Ξ</div>
+                                <span>Ethereum</span>
+                            </div>
+                            <div class="crypto-wallet" onclick="selectCryptoWallet('binance')">
+                                <div style="font-size: 2rem;">BNB</div>
+                                <span>Binance</span>
+                            </div>
+                            <div class="crypto-wallet" onclick="selectCryptoWallet('solana')">
+                                <div style="font-size: 2rem;">SOL</div>
+                                <span>Solana</span>
+                            </div>
+                        </div>
+                        
+                        <div id="cryptoAddress" style="margin-top: 1rem;"></div>
+                        
+                        <div style="text-align: center; margin: 1rem 0;">
+                            <p><strong>Montant à envoyer :</strong> ${price}€ (équivalent en crypto)</p>
+                            <p style="font-size: 0.9rem; color: #666;">Le taux de conversion est calculé au moment du paiement</p>
+                        </div>
+                        
+                        <div class="crypto-qr">
+                            <div class="crypto-qr-placeholder">
+                                QR Code
+                            </div>
+                        </div>
+                        
+                        <div class="countdown-timer" id="cryptoCountdown">
+                            15:00
+                        </div>
+                        
+                        <button class="btn-payment crypto" onclick="verifyCryptoPayment()" style="width: 100%;">
+                            ⚡ J'ai effectué le paiement
+                        </button>
+                    </div>
+                `;
+                
+                // Démarrer le compte à rebours
+                startCryptoCountdown();
+            }
+            
+            // Marquer la méthode sélectionnée
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('active');
+            });
+            event.target.closest('.payment-method').classList.add('active');
+        }
+
+        // Fonction pour sélectionner un wallet crypto
+        function selectCryptoWallet(wallet) {
+            const address = cryptoAddresses[wallet];
+            const cryptoAddress = document.getElementById('cryptoAddress');
+            
+            cryptoAddress.innerHTML = `
+                <div class="crypto-address" onclick="copyToClipboard('${address}')">
+                    ${address}
+                </div>
+                <p style="text-align: center; font-size: 0.9rem; color: #666; margin-top: 0.5rem;">
+                    Cliquez sur l'adresse pour la copier
+                </p>
+            `;
+            
+            // Mettre à jour le QR code simulé
+            const qrPlaceholder = document.querySelector('.crypto-qr-placeholder');
+            if (qrPlaceholder) {
+                qrPlaceholder.innerHTML = `QR Code ${wallet}`;
+            }
+            
+            showNotification(`Adresse ${wallet} sélectionnée !`, 'success');
+        }
+
+        // Fonction pour copier dans le presse-papier
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('Adresse copiée dans le presse-papier !', 'success');
+            });
+        }
+
+        // Fonction pour démarrer le compte à rebours crypto
+        function startCryptoCountdown() {
+            let timeLeft = 900; // 15 minutes en secondes
+            const timer = document.getElementById('cryptoCountdown');
+            
+            const countdown = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    timer.textContent = "00:00";
+                    timer.style.color = "#f5576c";
+                    showNotification("Le délai de paiement a expiré. Veuillez réessayer.", "error");
+                }
+                timeLeft--;
+            }, 1000);
+        }
+
+        // Fonction pour formater le numéro de carte
+        function formatCardNumber(input) {
+            let value = input.value.replace(/\s/g, '');
+            if (value.length > 0) {
+                value = value.match(new RegExp('.{1,4}', 'g')).join(' ');
+            }
+            input.value = value;
+        }
+
+        // Fonction pour formater la date d'expiration
+        function formatExpiry(input) {
+            let value = input.value.replace(/\//g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            input.value = value;
+        }
+
+        // Fonction pour traiter le paiement par carte
+        function processCardPayment(event) {
+            event.preventDefault();
+            
+            const price = selectedPlan === 'yearly' ? '99.99' : '9.99';
+            
+            // Simuler le traitement du paiement
+            showNotification('Traitement du paiement en cours...', 'info');
+            
+            setTimeout(() => {
+                const transaction = {
+                    id: 'TXN' + Date.now(),
+                    userId: currentUser.id,
+                    amount: price,
+                    currency: 'EUR',
+                    method: 'card',
+                    plan: selectedPlan,
+                    status: 'completed',
+                    date: new Date().toISOString()
+                };
+                
+                transactions.push(transaction);
+                localStorage.setItem('transactions', JSON.stringify(transactions));
+                
+                // Activer le compte Pro
+                currentUser.isPro = true;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Mettre à jour l'utilisateur dans la base
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex].isPro = true;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+                
+                paymentModal.classList.remove('active');
+                updateUI();
+                
+                showNotification('Paiement réussi ! Bienvenue dans l\'aventure Pro ! ⭐', 'success');
+            }, 2000);
+        }
+
+        // Fonction pour traiter le paiement PayPal
+        function processPayPalPayment() {
+            const price = selectedPlan === 'yearly' ? '99.99' : '9.99';
+            
+            // Simuler la redirection PayPal
+            showNotification('Redirection vers PayPal...', 'info');
+            
+            setTimeout(() => {
+                // Simuler le retour de PayPal
+                const transaction = {
+                    id: 'PP' + Date.now(),
+                    userId: currentUser.id,
+                    amount: price,
+                    currency: 'EUR',
+                    method: 'paypal',
+                    plan: selectedPlan,
+                    status: 'completed',
+                    date: new Date().toISOString()
+                };
+                
+                transactions.push(transaction);
+                localStorage.setItem('transactions', JSON.stringify(transactions));
+                
+                currentUser.isPro = true;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex].isPro = true;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+                
+                paymentModal.classList.remove('active');
+                updateUI();
+                
+                showNotification('Paiement PayPal réussi ! Bienvenue dans l\'aventure Pro ! ⭐', 'success');
+            }, 2000);
+        }
+
+        // Fonction pour vérifier le paiement crypto
+        function verifyCryptoPayment() {
+            const price = selectedPlan === 'yearly' ? '99.99' : '9.99';
+            
+            showNotification('Vérification du paiement en cours...', 'info');
+            
+            setTimeout(() => {
+                const transaction = {
+                    id: 'CRYPTO' + Date.now(),
+                    userId: currentUser.id,
+                    amount: price,
+                    currency: 'EUR',
+                    method: 'crypto',
+                    plan: selectedPlan,
+                    status: 'completed',
+                    date: new Date().toISOString()
+                };
+                
+                transactions.push(transaction);
+                localStorage.setItem('transactions', JSON.stringify(transactions));
+                
+                currentUser.isPro = true;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex].isPro = true;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+                
+                paymentModal.classList.remove('active');
+                updateUI();
+                
+                showNotification('Paiement crypto vérifié ! Bienvenue dans l\'aventure Pro ! ⭐', 'success');
+            }, 3000);
+        }
+
+        // Fonction pour afficher les notifications
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 2rem;
+                background: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3'};
+                color: white;
+                border-radius: 5px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+                z-index: 2000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Fonction pour fermer tous les modals
+        function closeModals() {
+            authModal.classList.remove('active');
+            proModal.classList.remove('active');
+            paymentModal.classList.remove('active');
+            chordModal.classList.remove('active');
+            adminModal.classList.remove('active');
+        }
+
+        // Gestionnaires d'événements
+        searchBtn.addEventListener('click', () => {
+            currentSearch = searchInput.value;
+            displayChords();
+        });
+
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                currentSearch = searchInput.value;
+                displayChords();
+            }
+        });
+
+        filters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                filters.forEach(f => f.classList.remove('active'));
+                filter.classList.add('active');
+                currentFilter = filter.dataset.filter;
+                displayChords();
+            });
+        });
+
+        // Fermeture des modals
+        document.getElementById('closeAuthModal').addEventListener('click', () => {
+            authModal.classList.remove('active');
+        });
+
+        document.getElementById('closeProModal').addEventListener('click', () => {
+            proModal.classList.remove('active');
+        });
+
+        document.getElementById('closePaymentModal').addEventListener('click', () => {
+            paymentModal.classList.remove('active');
+        });
+
+        document.getElementById('closeAdminModal').addEventListener('click', () => {
+            adminModal.classList.remove('active');
+        });
+
+        closeChordModal.addEventListener('click', () => {
+            chordModal.classList.remove('active');
+        });
+
+        authModal.addEventListener('click', (e) => {
+            if (e.target === authModal) {
+                authModal.classList.remove('active');
+            }
+        });
+
+        proModal.addEventListener('click', (e) => {
+            if (e.target === proModal) {
+                proModal.classList.remove('active');
+            }
+        });
+
+        paymentModal.addEventListener('click', (e) => {
+            if (e.target === paymentModal) {
+                paymentModal.classList.remove('active');
+            }
+        });
+
+        adminModal.addEventListener('click', (e) => {
+            if (e.target === adminModal) {
+                adminModal.classList.remove('active');
+            }
+        });
+
+        chordModal.addEventListener('click', (e) => {
+            if (e.target === chordModal) {
+                chordModal.classList.remove('active');
+            }
+        });
+
+        // Ajout des animations CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialisation
+        updateUI();
+    </script>
+</body>
+</html>
